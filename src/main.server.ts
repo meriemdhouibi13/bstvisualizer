@@ -1,7 +1,9 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
+// Change 'App' to 'AppComponent'
+import { AppComponent } from './app/app';
 import { config } from './app/app.config.server';
 
-const bootstrap = () => bootstrapApplication(App, config);
+// Change 'App' to 'AppComponent'
+const bootstrap = () => bootstrapApplication(AppComponent, config);
 
 export default bootstrap;

@@ -1,0 +1,14 @@
+<div class="node-container">
+  <div class="node-value" [class.highlighted]="node.isHighlighted">
+    {{ node.value }}
+  </div>
+
+  <div class="children" *ngIf="node.left || node.right">
+    <div class="child-branch left">
+      <app-bst-node *ngIf="node.left" [node]="node.left"></app-bst-node>
+    </div>
+    <div class="child-branch right">
+      <app-bst-node *ngIf="node.right" [node]="node.right"></app-bst-node>
+    </div>
+  </div>
+</div>

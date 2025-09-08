@@ -1,12 +1,17 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { BstVisualizerComponent } from './components/bst-visualizer/bst-visualizer'; // <-- This import now works
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true, // <-- CRUCIAL: Marks this component as standalone
+  imports: [
+    CommonModule,
+    BstVisualizerComponent // <-- CRUCIAL: Imports the (now fixed) child component
+  ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrls: ['./app.scss']
 })
-export class App {
-  protected readonly title = signal('bst-visualizer');
+export class AppComponent {
+  title = 'bst-visualizer';
 }

@@ -1,0 +1,27 @@
+<div class="controls">
+  <div class="input-group">
+    <input type="number" [(ngModel)]="nodeValue" placeholder="Enter a number" (keyup.enter)="insert()" [disabled]="isVisualizing">
+    <button (click)="insert()" [disabled]="nodeValue === null || isVisualizing">Insert</button>
+    <button (click)="delete()" [disabled]="nodeValue === null || isVisualizing" class="danger">Delete</button>
+    <button (click)="search()" [disabled]="nodeValue === null || isVisualizing" class="secondary">Search</button>
+  </div>
+  <div class="traversal-group">
+    <button (click)="visualizeTraversal('in')" [disabled]="isVisualizing">In-order</button>
+    <button (click)="visualizeTraversal('pre')" [disabled]="isVisualizing">Pre-order</button>
+    <button (click)="visualizeTraversal('post')" [disabled]="isVisualizing">Post-order</button>
+  </div>
+  <div class="utility-group">
+    <button (click)="clear()" [disabled]="isVisualizing" class="danger">Clear Tree</button>
+  </div>
+</div>
+
+<div class="status-bar">
+  <strong>Status:</strong> {{ statusMessage }}
+</div>
+
+<div class="tree-container">
+  <app-bst-node *ngIf="bstService.tree$ | async as root" [node]="root"></app-bst-node>
+  <div *ngIf="!(bstService.tree$ | async)" class="empty-message">
+    Tree is empty. Insert a node to start.
+  </div>
+</div>
